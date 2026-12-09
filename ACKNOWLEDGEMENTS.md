@@ -21,6 +21,14 @@ On Apple Silicon, the app uses MLX-format conversions of these models
 distributed by the `mlx-community` project on the Hugging Face Hub. Models are
 downloaded once at first run and cached locally on your device.
 
+## Text formatting model
+
+| Component | Role | License |
+|---|---|---|
+| **S1-mini** by **Superwhisper** | The on-device model that cleans up English transcripts (fillers, corrections, lists, emails). A fine-tune of Qwen3-0.6B; the app downloads the `mlx-community/S1-mini-MLX-4bit` conversion | Apache 2.0, with an added term that the model keep its name, "S1-mini" by "Superwhisper" |
+| **mlx-lm** (Apple MLX) | Runs the formatting model on Apple Silicon GPUs | MIT |
+| **Transformers** (Hugging Face) | Tokenizer and chat template for the formatting model | Apache 2.0 |
+
 ## Audio capture
 
 | Component | Role | License |
