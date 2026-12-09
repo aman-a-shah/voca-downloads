@@ -1,6 +1,6 @@
 # Privacy Policy
 
-**Effective date: 2026-11-19**
+**Effective date: 2026-12-08**
 
 Voca is built on one promise: **your voice never leaves your
 device.** This policy explains, in plain language, exactly what the app does
@@ -14,7 +14,9 @@ The short version:
 - The **only** thing the app ever sends over the network is an optional check
   for a newer version, which transmits three non-identifying values: the app
   version, your operating system name, and your CPU architecture. Nothing else.
-  You can turn this off.
+  You can turn this off. Separately, the app downloads its speech-recognition
+  and text-formatting models once, on first launch; those downloads send
+  nothing about you or what you say.
 - There are **no trackers, no analytics, no advertising, and no third-party
   data sharing** of any kind.
 
@@ -32,6 +34,10 @@ microphone into memory and runs it through a speech-recognition model
   framework.
 - On Intel Macs and Windows, transcription runs locally on the CPU via
   faster-whisper (CTranslate2).
+
+On Apple Silicon Macs, a small language model (S1-mini by Superwhisper) then
+tidies the English text, removing fillers and laying out lists, also entirely
+on your device.
 
 The audio is held only in memory for the moment it takes to transcribe, then
 **discarded**. It is never written to a file, never saved to disk, and never
@@ -99,6 +105,14 @@ if so, where to download it. You confirm any download and install yourself.
 `DICTATE_NO_UPDATE_CHECK=1`. With it disabled, the app makes no network
 requests whatsoever during normal use.
 
+**Model downloads.** The first time it runs, the app downloads the models it
+uses (the Whisper speech-recognition model and, on Apple Silicon, the S1-mini
+text-formatting model) from the Hugging Face Hub and keeps them on your
+device. These are ordinary file downloads: they send no audio, text, history
+or identifier, though like any connection they reveal your IP address to
+Hugging Face. Once a model is on your device it is not downloaded again. Set
+`DICTATE_POLISH_MODEL=0` to skip the formatting model entirely.
+
 > Note: like any network request, the update check necessarily reveals your IP
 > address to the server that receives it — this is true of every internet
 > connection and is unavoidable for a request to happen at all. We do not use
@@ -128,7 +142,8 @@ us (below) — though in normal operation there is no such data for us to hold.
 | Clear existing history | Dashboard "clear," or delete the database file |
 | Stop all network activity | `DICTATE_NO_UPDATE_CHECK=1` |
 | Point updates at your own server | `DICTATE_UPDATE_URL=https://your-host` |
-| Run fully offline | Just do it — the app needs no network to work |
+| Skip the formatting model download | `DICTATE_POLISH_MODEL=0` |
+| Run fully offline | Just do it once the models are downloaded — the app needs no network to work |
 
 ## 7. Changes to this policy
 
